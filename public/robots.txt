@@ -1,0 +1,36 @@
+User-agent: *
+Allow: /
+
+# Block admin/private areas
+Disallow: /admin/
+Disallow: /login
+Disallow: /logout
+Disallow: /api/
+Disallow: /storage/
+Disallow: /vendor/
+Disallow: /build/
+
+# Block search and filtered URLs (duplicate content)
+Disallow: /tim-kiem
+Disallow: /*?s=
+Disallow: /*?q=
+Disallow: /*?type=
+Disallow: /*?status=
+Disallow: /*?year=
+
+# Major bots full speed
+User-agent: Googlebot
+Crawl-delay: 0
+
+User-agent: Bingbot
+Crawl-delay: 1
+
+# Slow down aggressive scrapers
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+# Sitemap
+Sitemap: https://bocongan.gov.vn/sitemap.xml

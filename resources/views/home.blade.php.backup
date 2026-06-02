@@ -1,0 +1,1171 @@
+@extends('layouts.app')
+
+@section('title', 'Trang chủ')
+
+@section('extra_css')
+    /* ============= HERO — solid red, white text, max contrast ============= */
+    .hero-cinematic {
+        position: relative;
+        background: linear-gradient(135deg, #7a0712 0%, #4a060e 100%);
+        color: #ffffff;
+        overflow: hidden;
+        isolation: isolate;
+    }
+    .hero-cinematic::before {
+        content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><path d='M40 12 L46 32 L66 32 L50 44 L56 64 L40 52 L24 64 L30 44 L14 32 L34 32 Z' fill='none' stroke='%23ffffff' stroke-width='.5' opacity='.08'/></svg>");
+        background-size: 100px 100px;
+    }
+    .hero-cinematic::after {
+        content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background:
+            radial-gradient(ellipse at 80% 30%, rgba(254,212,42,.10) 0%, transparent 60%),
+            radial-gradient(ellipse at 10% 90%, rgba(0,0,0,.20) 0%, transparent 60%);
+    }
+    .hero-content { position: relative; z-index: 5; }
+
+    .hero-headline {
+        font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.035em;
+        color: #ffffff;
+    }
+    .hero-headline .accent {
+        font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+        font-weight: 900;
+        color: #fde047;
+        letter-spacing: -0.035em;
+        position: relative;
+        display: inline-block;
+    }
+    .hero-headline .accent::after {
+        content: ''; position: absolute;
+        left: 0; right: 0; bottom: -6px;
+        height: 4px;
+        background: var(--cand-gold-light);
+        opacity: .5;
+    }
+
+    .hero-emblem-wrap {
+        position: relative;
+        animation: emblemFloat 8s ease-in-out infinite;
+    }
+    @keyframes emblemFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-12px); }
+    }
+    .hero-emblem-wrap::before {
+        content: ''; position: absolute; inset: -40px;
+        background: radial-gradient(circle, rgba(254,212,42,.3), transparent 60%);
+        z-index: -1;
+        animation: glowPulse 4s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+        0%, 100% { opacity: .4; transform: scale(1); }
+        50% { opacity: .7; transform: scale(1.1); }
+    }
+    .hero-orbit-ring {
+        position: absolute; inset: -28px;
+        border: 1px dashed rgba(254,212,42,.4);
+        border-radius: 50%;
+        animation: orbitSpin 40s linear infinite;
+    }
+    @keyframes orbitSpin { to { transform: rotate(360deg); } }
+    .hero-orbit-ring::before, .hero-orbit-ring::after {
+        content: ''; position: absolute;
+        width: 8px; height: 8px;
+        background: var(--cand-gold-light);
+        border-radius: 50%;
+        box-shadow: 0 0 12px var(--cand-gold-light);
+    }
+    .hero-orbit-ring::before { top: -4px; left: 50%; transform: translateX(-50%); }
+    .hero-orbit-ring::after { bottom: -4px; left: 50%; transform: translateX(-50%); }
+    /* Hero swiper carousel */
+    .hero-cinematic { padding: 0; background: #4a060e; position: relative; }
+    .hero-swiper { min-height: 580px; overflow: hidden; }
+    .hero-swiper .swiper-slide { position: relative; overflow: hidden; min-height: 580px; }
+    .hero-slide-bg {
+        position: absolute; inset: 0; z-index: 0;
+        background-size: cover;
+        background-position: center;
+        will-change: transform;
+    }
+    .swiper-slide-active .hero-slide-bg { animation: kenburns 9s ease-in-out forwards; }
+    @keyframes kenburns {
+        0%   { transform: scale(1.05) translate(0, 0); }
+        100% { transform: scale(1.18) translate(-1%, -1.5%); }
+    }
+    .hero-swiper .swiper-button-next, .hero-swiper .swiper-button-prev {
+        top: auto; bottom: 30%; transform: translateY(50%);
+    }
+    @media (max-width: 768px) {
+        .hero-swiper .swiper-button-next, .hero-swiper .swiper-button-prev { display: none; }
+        .hero-swiper .swiper-slide, .hero-swiper { min-height: 520px; }
+    }
+    .hero-swiper .swiper-pagination { bottom: 20px !important; }
+
+    .hero-orbit-ring--2 {
+        inset: -54px;
+        border-style: dotted;
+        border-color: rgba(254,212,42,.22);
+        animation-direction: reverse;
+        animation-duration: 60s;
+    }
+    .emblem-disk { animation: diskSpin 90s linear infinite; }
+    .emblem-float { animation: glowFloat 5s ease-in-out infinite; will-change: filter; }
+    @keyframes diskSpin { to { transform: rotate(360deg); } }
+
+    /* Hero stat card hover */
+    .hero-stat-card { transition: transform .4s cubic-bezier(.2,.8,.2,1), background .3s, box-shadow .4s; }
+    .hero-stat-card:hover {
+        transform: translateY(-4px);
+        background: rgba(255,255,255,.18);
+        box-shadow: 0 14px 30px -12px rgba(0,0,0,.35);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .emblem-disk, .emblem-float, .hero-emblem-wrap, .hero-orbit-ring { animation: none !important; }
+    }
+
+    /* Hero side ribbons */
+    .hero-ribbon {
+        position: absolute;
+        background: var(--cand-gold);
+        color: var(--cand-red-dark);
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+        padding: .35rem .9rem;
+        z-index: 3;
+        box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    }
+    .hero-ribbon::after {
+        content: ''; position: absolute;
+        right: -8px; top: 0; bottom: 0;
+        width: 8px;
+        background: linear-gradient(135deg, var(--cand-gold) 50%, transparent 50%) repeat-y;
+        background-size: 8px 8px;
+    }
+
+    /* ============= LEAD SECTION ============= */
+    .lead-card-image {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background:
+            linear-gradient(135deg, rgba(184,15,31,.85), rgba(74,6,14,.95)),
+            radial-gradient(circle at 30% 20%, rgba(254,212,42,.4), transparent 50%);
+        overflow: hidden;
+    }
+    .lead-card-image::before {
+        content: ''; position: absolute; inset: 0;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><path d='M40 8 L46 28 L66 28 L50 40 L56 60 L40 48 L24 60 L30 40 L14 28 L34 28 Z' fill='none' stroke='%23fed42a' stroke-width='1' opacity='.25'/></svg>");
+        background-size: 110px 110px;
+    }
+
+    .stat-tile {
+        position: relative;
+        padding: 2.4rem 1rem 2rem;
+        text-align: center;
+    }
+    .stat-tile + .stat-tile { border-left: 1px solid var(--cand-line); }
+    .stat-tile-icon {
+        width: 52px; height: 52px;
+        margin: 0 auto 1.2rem;
+        display: grid; place-items: center;
+        background: var(--cand-red);
+        color: #fde047;
+        position: relative;
+        border-radius: 3px;
+        box-shadow: 0 4px 12px -4px rgba(168,7,26,.4);
+    }
+    .stat-tile-icon::before {
+        content: ''; position: absolute; inset: -4px;
+        border: 1px solid var(--cand-gold);
+        opacity: .35;
+        border-radius: 5px;
+    }
+
+    /* News card — CINEMATIC */
+    .news-card {
+        background: #fff;
+        border: 1px solid var(--cand-line);
+        border-radius: 4px;
+        transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s, border-color .4s;
+        overflow: hidden;
+        position: relative;
+        isolation: isolate;
+    }
+    .news-card::after {
+        content: ''; position: absolute; left: 0; bottom: 0;
+        height: 3px; width: 0;
+        background: linear-gradient(90deg, var(--cand-red), var(--cand-gold-light));
+        transition: width .5s cubic-bezier(.2,.8,.2,1);
+        z-index: 2;
+    }
+    /* Image zoom on news card hover */
+    .news-card .news-card-img img { transition: transform 1s cubic-bezier(.2,.8,.2,1), filter .5s; }
+    .news-card:hover .news-card-img img { transform: scale(1.08); filter: saturate(1.15); }
+    /* Shine sweep on news card image */
+    .news-card .news-card-img::after {
+        content: ''; position: absolute; inset: 0; z-index: 5;
+        background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%);
+        transform: translateX(-130%);
+        transition: transform .9s cubic-bezier(.2,.8,.2,1);
+        pointer-events: none;
+    }
+    .news-card:hover .news-card-img::after { transform: translateX(130%); }
+    .news-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 36px -18px rgba(15,23,42,.22);
+    }
+    .news-card:hover::after { width: 100%; }
+    .news-card-img {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: #f1f5f9;
+    }
+
+    /* Leadership card — CINEMATIC */
+    .leader-card {
+        background: #fff;
+        border: 1px solid var(--cand-line);
+        transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s, border-color .4s;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+    }
+    .leader-card::before {
+        content: ''; position: absolute; top: 0; left: 0;
+        width: 0; height: 3px;
+        background: linear-gradient(90deg, var(--cand-red), var(--cand-gold-light), var(--cand-red));
+        background-size: 200% 100%;
+        animation: progressShineCard 3s linear infinite;
+        transition: width .55s cubic-bezier(.2,.8,.2,1);
+        z-index: 3;
+    }
+    @keyframes progressShineCard { to { background-position: 200% 0; } }
+    .leader-card:hover {
+        border-color: var(--cand-red);
+        transform: translateY(-5px);
+        box-shadow: 0 24px 48px -16px rgba(14,27,48,.28), 0 0 0 1px rgba(212,160,23,.18);
+    }
+    .leader-card:hover::before { width: 100%; }
+    /* Minister photo zoom + saturate */
+    .leader-card img.zoom-on-hover { transition: transform 1.1s cubic-bezier(.2,.8,.2,1), filter .55s; }
+    .leader-card:hover img.zoom-on-hover { transform: scale(1.08); filter: saturate(1.12) contrast(1.04); }
+    .leader-portrait {
+        position: relative;
+        background: radial-gradient(circle at 30% 20%, var(--cand-red-light), var(--cand-red) 60%, var(--cand-red-dark));
+        overflow: hidden;
+    }
+    .leader-portrait::before {
+        content: ''; position: absolute; inset: 0;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30'><path d='M15 4 L17 11 L24 11 L18 15 L20 22 L15 18 L10 22 L12 15 L6 11 L13 11 Z' fill='%23fed42a' opacity='.12'/></svg>");
+    }
+    .leader-portrait-wrap { background: linear-gradient(135deg, #4a060e 0%, #7a0712 100%); }
+    .leader-portrait-wrap .leader-svg { animation: portraitIn .9s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes portraitIn {
+        from { opacity: 0; transform: scale(1.05); filter: saturate(.5); }
+        to   { opacity: 1; transform: scale(1);    filter: saturate(1); }
+    }
+
+    /* ==== DEPUTY MINISTER CARD V2 — CINEMATIC HOVER ==== */
+    .leader-card-v2 {
+        background: #fff;
+        border: 1px solid var(--cand-line);
+        overflow: hidden;
+        position: relative;
+        transition: transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .55s, border-color .4s;
+        transform-style: preserve-3d;
+        isolation: isolate;
+    }
+    /* Gold corner accents (4 góc xuất hiện khi hover) */
+    .leader-card-v2::before, .leader-card-v2::after {
+        content: ''; position: absolute; width: 22px; height: 22px;
+        border: 2px solid var(--cand-gold-light);
+        opacity: 0; pointer-events: none; z-index: 4;
+        transition: opacity .4s, transform .5s cubic-bezier(.2,.8,.2,1);
+    }
+    .leader-card-v2::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; transform: translate(-8px, -8px); }
+    .leader-card-v2::after  { bottom: 8px; right: 8px; border-left: 0; border-top: 0; transform: translate(8px, 8px); }
+    .leader-card-v2:hover::before, .leader-card-v2:hover::after { opacity: 1; transform: translate(0, 0); }
+    .leader-card-v2:hover {
+        border-color: var(--cand-red);
+        transform: translateY(-8px);
+        box-shadow: 0 32px 60px -22px rgba(14,27,48,.35), 0 0 0 1px rgba(212,160,23,.3);
+    }
+    /* Portrait wrap */
+    .leader-card-v2__portrait {
+        position: relative;
+        aspect-ratio: 3 / 4;
+        overflow: hidden;
+        background: linear-gradient(135deg, #0e1b30 0%, #1e3a8a 100%);
+    }
+    .leader-card-v2__portrait img,
+    .leader-card-v2__portrait .leader-svg {
+        transition: transform 1.1s cubic-bezier(.2,.8,.2,1), filter .55s;
+        will-change: transform, filter;
+    }
+    .leader-card-v2:hover .leader-card-v2__portrait img,
+    .leader-card-v2:hover .leader-card-v2__portrait .leader-svg {
+        transform: scale(1.1);
+        filter: saturate(1.15) contrast(1.05);
+    }
+    /* Photo overlay shadow + scrim that appears on hover */
+    .leader-card-v2__portrait::before {
+        content: ''; position: absolute; inset: 0; z-index: 2;
+        background:
+            linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.55) 100%),
+            radial-gradient(circle at 80% 0, rgba(254,212,42,.15), transparent 50%);
+        opacity: .85; transition: opacity .4s;
+    }
+    .leader-card-v2:hover .leader-card-v2__portrait::before { opacity: 1; }
+    /* Shine sweep overlay */
+    .leader-card-v2__portrait::after {
+        content: ''; position: absolute; inset: 0; z-index: 3;
+        background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.25) 50%, transparent 65%);
+        transform: translateX(-130%);
+        transition: transform 1s cubic-bezier(.2,.8,.2,1);
+        pointer-events: none;
+    }
+    .leader-card-v2:hover .leader-card-v2__portrait::after { transform: translateX(130%); }
+    /* Rank pill */
+    .leader-card-v2__rank {
+        position: absolute; top: .85rem; left: .85rem; z-index: 5;
+        background: linear-gradient(180deg, #fde047, #d4a017);
+        color: var(--cand-red-dark);
+        font-size: 10px; font-weight: 800;
+        letter-spacing: .2em; text-transform: uppercase;
+        padding: .35rem .75rem;
+        box-shadow: 0 6px 16px -6px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.5);
+        transform: translateY(0);
+        transition: transform .45s cubic-bezier(.2,.8,.2,1);
+    }
+    .leader-card-v2:hover .leader-card-v2__rank { transform: translateY(-2px); }
+    /* Bottom name overlay (drawn over photo) */
+    .leader-card-v2__name-overlay {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
+        padding: 1rem 1.1rem .9rem;
+        color: #fff;
+        transform: translateY(8px);
+        opacity: 0;
+        transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .4s;
+    }
+    .leader-card-v2:hover .leader-card-v2__name-overlay { transform: translateY(0); opacity: 1; }
+    .leader-card-v2__name-overlay .name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.05rem; line-height: 1.15; letter-spacing: -0.015em; text-shadow: 0 2px 8px rgba(0,0,0,.5); }
+    .leader-card-v2__name-overlay .pos  { font-size: 11px; color: #fde047; font-weight: 600; text-transform: uppercase; letter-spacing: .15em; margin-top: .25rem; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+    /* Body fade-out when hover (to push focus to overlay) */
+    .leader-card-v2__body { padding: 1.1rem 1.25rem 1.3rem; transition: background .4s; }
+    .leader-card-v2:hover .leader-card-v2__body { background: linear-gradient(180deg, #fff, #fef9f9); }
+
+    /* Zoom on hover (images) */
+    .zoom-on-hover { transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+    .leader-card-v2:hover .zoom-on-hover,
+    .news-card:hover .zoom-on-hover,
+    .leader-card:hover .zoom-on-hover { transform: scale(1.08); }
+
+    /* Badge pop animation when section reveals */
+    .badge-pop { animation: badgeIn .8s cubic-bezier(.2,.8,.2,1) .4s both; }
+    @keyframes badgeIn {
+        from { opacity: 0; transform: translateY(10px) scale(.9); }
+        to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* 3D tilt for cards */
+    .tilt-card { transform-style: preserve-3d; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+    .tilt-card.is-tilting { transition: transform .12s ease; }
+    @media (prefers-reduced-motion: reduce) {
+        .tilt-card, .zoom-on-hover, .leader-portrait-wrap .leader-svg, .badge-pop { animation: none !important; transition: none !important; transform: none !important; }
+    }
+
+    /* Service card — CINEMATIC */
+    .service-card {
+        background: #fff;
+        border: 1px solid var(--cand-line);
+        padding: 1.75rem;
+        position: relative;
+        transition: transform .45s cubic-bezier(.2,.8,.2,1), border-color .4s, box-shadow .45s;
+        overflow: hidden;
+        isolation: isolate;
+    }
+    .service-card::before {
+        content: ''; position: absolute;
+        top: 0; right: 0;
+        width: 80px; height: 80px;
+        background: linear-gradient(135deg, transparent 50%, var(--service-tint, rgba(184,15,31,.08)) 50%);
+        transition: width .55s cubic-bezier(.2,.8,.2,1), height .55s cubic-bezier(.2,.8,.2,1);
+        z-index: -1;
+    }
+    .service-card::after {
+        content: ''; position: absolute; left: -100%; top: 0; bottom: 0;
+        width: 100%;
+        background: linear-gradient(90deg, transparent, rgba(254,212,42,.18), transparent);
+        transition: left .8s cubic-bezier(.2,.8,.2,1);
+        z-index: -1;
+    }
+    .service-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--cand-red);
+        box-shadow: 0 28px 50px -20px rgba(14,27,48,.3), 0 0 0 1px rgba(212,160,23,.2);
+    }
+    .service-card:hover::before { width: 140%; height: 140%; }
+    .service-card:hover::after { left: 100%; }
+    .service-card i { transition: transform .5s cubic-bezier(.2,.8,.2,1), color .3s; }
+    .service-card:hover i { transform: rotate(-8deg) scale(1.15); color: var(--cand-red); }
+
+    /* Department tile */
+    .dept-tile {
+        background: #fff;
+        border: 1px solid var(--cand-line);
+        padding: 1.25rem;
+        display: flex; align-items: flex-start; gap: .9rem;
+        transition: all .3s;
+        position: relative;
+    }
+    .dept-tile:hover {
+        border-color: var(--cand-red);
+        background: var(--cand-cream);
+    }
+    .dept-tile-icon {
+        width: 44px; height: 44px;
+        display: grid; place-items: center;
+        background: linear-gradient(180deg, var(--cand-red), var(--cand-red-dark));
+        color: var(--cand-gold-light);
+        flex-shrink: 0;
+        position: relative;
+        transition: transform .3s;
+    }
+    .dept-tile:hover .dept-tile-icon { transform: rotate(-8deg) scale(1.05); }
+
+    /* Quote section dramatic */
+    .quote-section {
+        background:
+            linear-gradient(180deg, rgba(14,27,48,.92), rgba(7,16,30,.97)),
+            url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><path d='M50 12 L57 35 L80 35 L62 49 L68 72 L50 58 L32 72 L38 49 L20 35 L43 35 Z' fill='none' stroke='%23c79a2a' stroke-width='1' opacity='.4'/></svg>");
+        background-size: cover, 160px 160px;
+        position: relative;
+        overflow: hidden;
+    }
+    .quote-section::before, .quote-section::after {
+        content: ''; position: absolute;
+        width: 200px; height: 200px;
+        border: 1px solid rgba(254,212,42,.15);
+        border-radius: 50%;
+    }
+    .quote-section::before { top: -100px; left: -100px; }
+    .quote-section::after { bottom: -100px; right: -100px; }
+
+    .wax-seal {
+        width: 80px; height: 80px;
+        background: radial-gradient(circle at 30% 30%, var(--cand-red-light), var(--cand-red) 60%, var(--cand-red-ink));
+        border-radius: 50%;
+        display: grid; place-items: center;
+        position: relative;
+        box-shadow:
+            inset 0 -3px 8px rgba(0,0,0,.4),
+            inset 0 3px 8px rgba(255,255,255,.15),
+            0 8px 20px rgba(0,0,0,.4);
+    }
+    .wax-seal::before {
+        content: ''; position: absolute; inset: 6px;
+        border: 1px dashed rgba(254,212,42,.55);
+        border-radius: 50%;
+    }
+    .wax-seal i { color: var(--cand-gold-light); font-size: 28px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+
+    /* Side small headlines */
+    .side-headline {
+        display: flex; gap: 1rem;
+        padding-bottom: 1.1rem;
+        border-bottom: 1px solid var(--cand-line);
+    }
+    .side-headline:last-child { border-bottom: 0; padding-bottom: 0; }
+    .side-headline-num {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 800;
+        font-size: 1.9rem;
+        line-height: .95;
+        color: var(--cand-red);
+        letter-spacing: -0.045em;
+        flex-shrink: 0;
+        width: 2.5rem;
+    }
+
+    /* Category section */
+    .cat-section h3.cat-name {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 800;
+        font-size: 1.4rem;
+        color: #020617;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+    }
+    .cat-section .cat-mark {
+        width: 4px; height: 28px;
+        display: inline-block;
+    }
+
+    /* Hotline ticker styled */
+    .hotline-ticker {
+        background: linear-gradient(90deg, var(--cand-cream) 0%, #fff 50%, var(--cand-cream) 100%);
+        border-top: 1px solid var(--cand-line);
+        border-bottom: 1px solid var(--cand-line);
+    }
+    .hotline-item { text-decoration: none; transition: transform .25s ease; }
+    .hotline-item:hover { transform: translateY(-1px); text-decoration: none; }
+    .hotline-item:hover strong { color: var(--cand-red-dark); }
+    .hotline-pill {
+        background: linear-gradient(180deg, var(--cand-red), var(--cand-red-dark));
+        color: #fff;
+        padding: .55rem 1.2rem;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+        position: relative;
+    }
+    .hotline-pill::after {
+        content: ''; position: absolute;
+        right: -10px; top: 0; bottom: 0;
+        width: 0; height: 0;
+        border-style: solid;
+        border-width: 19px 0 19px 10px;
+        border-color: transparent transparent transparent var(--cand-red-dark);
+    }
+
+@endsection
+
+@section('content')
+
+{{-- ========== CINEMATIC HERO — SWIPER CAROUSEL ========== --}}
+@php
+    $heroSlides = [
+        [
+            'image' => '/images/banners/ho-chi-minh-mausoleum.jpg',
+            'kicker' => 'Cộng hoà XHCN Việt Nam',
+            'title_l1' => 'Vì An ninh',
+            'title_accent1' => 'Tổ Quốc',
+            'title_l2' => 'Vì cuộc sống',
+            'title_accent2' => 'bình yên',
+            'title_l3' => 'của Nhân Dân',
+            'desc' => 'Cổng thông tin điện tử chính thức của Bộ Công an — nơi tiếp nhận, công bố và phục vụ Nhân dân về công tác bảo đảm an ninh, trật tự an toàn xã hội.',
+        ],
+        [
+            'image' => '/images/banners/ba-dinh-square.jpg',
+            'kicker' => 'Nhiệm kỳ 2026 — 2031',
+            'title_l1' => 'Bảo vệ',
+            'title_accent1' => 'Độc lập',
+            'title_l2' => 'Giữ vững',
+            'title_accent2' => 'Chủ quyền',
+            'title_l3' => 'Toàn vẹn Lãnh thổ',
+            'desc' => 'Lực lượng Công an Nhân dân kiên định lập trường, sẵn sàng chiến đấu vì sự nghiệp xây dựng và bảo vệ Tổ quốc Việt Nam Xã hội Chủ nghĩa.',
+        ],
+        [
+            'image' => '/images/banners/hanoi-night.jpg',
+            'kicker' => 'Chuyển đổi số 2026',
+            'title_l1' => 'Hiện đại hoá',
+            'title_accent1' => 'Lực lượng',
+            'title_l2' => 'Số hoá',
+            'title_accent2' => 'Dịch vụ công',
+            'title_l3' => 'phục vụ Nhân Dân',
+            'desc' => 'Đẩy mạnh ứng dụng VNeID, Đề án 06 và các nền tảng số để rút ngắn thủ tục, nâng cao chất lượng phục vụ người dân và doanh nghiệp.',
+        ],
+    ];
+@endphp
+<section class="hero-cinematic position-relative">
+    <div class="swiper hero-swiper" style="height: 100%;">
+        <div class="swiper-wrapper">
+            @foreach($heroSlides as $idx => $slide)
+            <div class="swiper-slide">
+                <div class="hero-slide-bg" style="background-image: linear-gradient(135deg, rgba(122,7,18,.85) 0%, rgba(74,6,14,.92) 100%), url('{{ $slide['image'] }}');"></div>
+                <div class="hero-content max-w-[1320px] mx-auto px-4 py-14 md:py-20 grid lg:grid-cols-12 gap-10 items-center position-relative">
+                    <div class="lg:col-span-7 hero-text">
+                        <div class="inline-flex items-center gap-3 mb-6 flex-wrap" data-aos="fade-down" data-aos-delay="100">
+                            <span class="inline-block px-3 py-1 bg-[#fde047] text-[#7a0712] text-[11px] md:text-xs font-extrabold uppercase tracking-widest rounded-sm">★ {{ $slide['kicker'] }} ★</span>
+                            <span class="text-white text-[11px] md:text-xs font-bold uppercase tracking-wider opacity-90">Bộ Công an — bocongan.gov.vn</span>
+                        </div>
+
+                        <h1 class="hero-headline text-4xl md:text-6xl lg:text-7xl" data-aos="fade-right" data-aos-delay="200">
+                            {{ $slide['title_l1'] }}<br>
+                            <span class="accent">{{ $slide['title_accent1'] }}</span><br>
+                            {{ $slide['title_l2'] }}<br>
+                            <span class="accent">{{ $slide['title_accent2'] }}</span> {{ $slide['title_l3'] }}
+                        </h1>
+
+                        <p class="mt-7 text-white max-w-xl text-base md:text-lg leading-relaxed font-normal opacity-95" data-aos="fade-up" data-aos-delay="350">
+                            {{ $slide['desc'] }}
+                        </p>
+
+                        <div class="mt-8 flex flex-wrap gap-3" data-aos="fade-up" data-aos-delay="450">
+                            <a href="{{ route('posts.index') }}" class="btn-primary magnetic"
+                               style="background: linear-gradient(180deg, #fde047 0%, #d4a017 100%); color: #4a060e; border-color: #7c5c10; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 8px 24px -6px rgba(253,224,71,.5);">
+                                <span class="magnetic-inner"><i class="fa-solid fa-newspaper"></i> Tin tức mới nhất</span>
+                            </a>
+                            <button type="button" class="btn-gold-outline magnetic bs-btn"
+                                    data-bs-toggle="modal" data-bs-target="#crimeReportModal"
+                                    style="color: #fff; border-color: rgba(255,255,255,.55); font-weight: 600; background: transparent;">
+                                <span class="magnetic-inner"><i class="fa-solid fa-bullhorn"></i> Tố giác tội phạm</span>
+                            </button>
+                        </div>
+
+                        @if($idx === 0)
+                        <div class="mt-10 grid grid-cols-3 gap-3 md:gap-5 max-w-lg" data-aos="zoom-in" data-aos-delay="600">
+                            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded p-3 md:p-4 text-center hero-stat-card">
+                                <div class="font-display text-3xl md:text-5xl text-[#fde047] leading-none" data-counter="{{ $stats['posts'] }}">0</div>
+                                <div class="text-[11px] md:text-xs uppercase tracking-wider text-white font-semibold mt-2">Bài viết</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded p-3 md:p-4 text-center hero-stat-card">
+                                <div class="font-display text-3xl md:text-5xl text-[#fde047] leading-none" data-counter="{{ $stats['leaders'] }}">0</div>
+                                <div class="text-[11px] md:text-xs uppercase tracking-wider text-white font-semibold mt-2">Lãnh đạo</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded p-3 md:p-4 text-center hero-stat-card">
+                                <div class="font-display text-3xl md:text-5xl text-[#fde047] leading-none" data-counter="{{ $stats['departments'] }}">0</div>
+                                <div class="text-[11px] md:text-xs uppercase tracking-wider text-white font-semibold mt-2">Đơn vị</div>
+                            </div>
+                        </div>
+                        @endif
+                    </div>
+
+                    <div class="lg:col-span-5 d-none d-lg-flex justify-content-end" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="hero-emblem-wrap relative">
+                            <div class="hero-orbit-ring"></div>
+                            <div class="hero-orbit-ring hero-orbit-ring--2"></div>
+                            <div class="relative z-10 grid place-items-center" style="width: 340px; height: 340px;">
+                                <div class="absolute inset-6 rounded-full bg-white/8 backdrop-blur-sm border border-cand-goldLight/30 emblem-disk"></div>
+                                <img src="/images/emblem/cand-emblem.svg"
+                                     alt="Huy hiệu Bộ Công an Việt Nam"
+                                     class="relative z-10 w-[260px] h-[260px] drop-shadow-2xl emblem-float"
+                                     style="filter: drop-shadow(0 8px 24px rgba(0,0,0,.4)) drop-shadow(0 0 12px rgba(254,212,42,.35));">
+                            </div>
+                            <span class="hero-ribbon" style="top: 8%; left: -20px;">⭐ 1945</span>
+                            <span class="hero-ribbon" style="bottom: 8%; right: -20px;">An ninh Tổ quốc</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+    </div>
+
+    <div class="flag-stripe position-relative" style="z-index:10;"></div>
+</section>
+
+@include('partials.section-divider', ['variant' => 'wave-up', 'color' => '#ffffff', 'bg' => 'transparent'])
+
+{{-- ========== HOTLINE TICKER ========== --}}
+<section class="hotline-ticker">
+    <div class="max-w-[1320px] mx-auto px-4 py-3 flex items-center gap-4">
+        <div class="hotline-pill shrink-0">
+            <i class="fa-solid fa-bullhorn"></i> Hotline
+        </div>
+        <div class="marquee overflow-hidden flex-1 ml-2">
+            <div class="marquee-track flex gap-12 whitespace-nowrap text-sm">
+                @foreach(array_merge($hotlines->all(), $hotlines->all()) as $h)
+                    <a href="tel:{{ $h->phone }}" class="flex items-center gap-2.5 hotline-item"
+                       data-bs-toggle="tooltip" data-bs-placement="bottom"
+                       title="Nhấn để gọi {{ $h->phone }} — {{ $h->name }}">
+                        <i class="fa-solid fa-{{ $h->icon ?? 'phone' }} text-cand-red"></i>
+                        <span class="text-cand-inkSoft">{{ $h->name }}</span>
+                        <strong class="text-cand-red font-mono tracking-wider">{{ $h->phone }}</strong>
+                        <i class="fa-solid fa-star text-[6px] text-cand-gold mx-2"></i>
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- ========== LEAD STORIES ========== --}}
+<section class="section-white py-16 md:py-20">
+    <div class="max-w-[1320px] mx-auto px-4">
+        <div class="grid lg:grid-cols-12 gap-8">
+            @if($featuredPosts->isNotEmpty())
+            @php($lead = $featuredPosts->first())
+            <article class="lg:col-span-8 reveal">
+                <a href="{{ route('posts.show', $lead->slug) }}" class="group block">
+                    <div class="lead-card-image overflow-hidden">
+                        @if($lead->thumbnail)
+                            <img src="{{ $lead->thumbnail }}"
+                                 alt="{{ $lead->title }}"
+                                 class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+                        @else
+                            <div class="absolute inset-0 grid place-items-center z-10">
+                                @include('partials.cand-emblem', ['size' => 160, 'showText' => false])
+                            </div>
+                        @endif
+                        <span class="absolute top-5 left-5 z-20 cat-tag" style="background: rgba(255,255,255,.95)">
+                            <i class="fa-solid fa-{{ $lead->category->icon ?? 'newspaper' }}"></i> {{ $lead->category->name }}
+                        </span>
+                        <span class="absolute bottom-5 right-5 z-20 cat-tag" style="background: var(--cand-gold-light); color: var(--cand-red-dark); border-left: 0;">
+                            <i class="fa-solid fa-fire"></i> Tin nổi bật
+                        </span>
+                    </div>
+                    <div class="pt-6 pr-6 max-w-3xl">
+                        <span class="kicker">{{ $lead->published_at?->format('d/m/Y') }} &middot; {{ $lead->category->name }}</span>
+                        <h2 class="hero-headline text-3xl md:text-5xl text-cand-navy mt-4 group-hover:text-cand-red transition">
+                            {{ $lead->title }}
+                        </h2>
+                        <p class="mt-4 text-cand-inkSoft text-[1.05rem] leading-relaxed line-clamp-3">{{ $lead->excerpt }}</p>
+                        <div class="mt-5 flex items-center gap-5 text-sm text-cand-inkSoft">
+                            <span><i class="fa-regular fa-user mr-1.5 text-cand-red"></i>{{ $lead->author }}</span>
+                            <span class="w-1 h-1 rounded-full bg-cand-line"></span>
+                            <span><i class="fa-regular fa-clock mr-1.5 text-cand-red"></i>{{ $lead->published_at?->diffForHumans() }}</span>
+                            <span class="w-1 h-1 rounded-full bg-cand-line"></span>
+                            <span><i class="fa-regular fa-eye mr-1.5 text-cand-red"></i>{{ number_format($lead->views) }}</span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+            @endif
+
+            <aside class="lg:col-span-4 reveal delay-2">
+                <div class="border-b-2 border-cand-red pb-3 mb-6">
+                    <h3 class="font-display text-2xl text-cand-navy flex items-center gap-3">
+                        <i class="fa-solid fa-newspaper text-cand-red text-base"></i> Mới nhất
+                    </h3>
+                </div>
+                <div class="space-y-5">
+                    @foreach($featuredPosts->skip(1)->take(4) as $i => $p)
+                    <article class="side-headline">
+                        <span class="side-headline-num">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                        <a href="{{ route('posts.show', $p->slug) }}" class="block group flex-1 min-w-0">
+                            <span class="text-[10px] uppercase tracking-widest font-bold" style="color: {{ $p->category->color ?? '#b80f1f' }}">{{ $p->category->name }}</span>
+                            <h4 class="headline-link text-[15px] mt-1 leading-snug line-clamp-3">{{ $p->title }}</h4>
+                            <div class="text-xs text-cand-inkSoft mt-1.5">
+                                <i class="fa-regular fa-clock mr-1"></i>{{ $p->published_at?->diffForHumans() }}
+                            </div>
+                        </a>
+                    </article>
+                    @endforeach
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+{{-- ========== STATS BAND ========== --}}
+<section class="section-cream">
+    <div class="max-w-[1320px] mx-auto px-4 grid grid-cols-2 md:grid-cols-4 relative z-10">
+        @foreach($statCards as $s)
+        <div class="stat-tile reveal">
+            <div class="stat-tile-icon">
+                <i class="fa-solid fa-{{ $s['icon'] }}"></i>
+            </div>
+            <div class="stat-num-pro text-5xl md:text-6xl" data-counter="{{ $s['val'] }}">0</div>
+            <div class="text-[11px] uppercase tracking-widest3 text-cand-inkSoft mt-2 font-bold">{{ $s['label'] }}</div>
+        </div>
+        @endforeach
+    </div>
+</section>
+
+{{-- ========== ORNAMENT DIVIDER ========== --}}
+<div class="py-14">
+    @include('partials.ornament-divider')
+</div>
+
+{{-- ========== HOẠT ĐỘNG BỘ CÔNG AN ========== --}}
+<section class="section-paper py-16 md:py-20">
+    <div class="max-w-[1320px] mx-auto px-4 relative z-10">
+        <div class="text-center mb-12 reveal">
+            <span class="kicker center">Hoạt động</span>
+            <h2 class="section-title text-4xl md:text-5xl mt-4">Bộ Công An &amp; <span class="font-display-italic text-cand-red">Sự kiện</span></h2>
+            <span class="rule-gold center"></span>
+            <p class="text-cand-inkSoft max-w-2xl mx-auto">Cập nhật chính thức từ các hoạt động chỉ đạo, điều hành và sự kiện đối ngoại của Bộ Công an.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach($latestPosts->take(6) as $p)
+            <article class="news-card reveal">
+                <a href="{{ route('posts.show', $p->slug) }}" class="block group">
+                    <div class="news-card-img relative overflow-hidden">
+                        @if($p->thumbnail)
+                            <img src="{{ $p->thumbnail }}"
+                                 alt="{{ $p->title }}"
+                                 loading="lazy"
+                                 class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+                        @else
+                            <div class="absolute inset-0"
+                                 style="background: linear-gradient(135deg, {{ $p->category->color ?? '#b80f1f' }}, #0e1b30);">
+                                <i class="fa-solid fa-{{ $p->category->icon ?? 'newspaper' }} absolute right-4 bottom-4 z-10 text-white/40 text-5xl"></i>
+                            </div>
+                        @endif
+                        <span class="absolute top-3 left-3 z-10 cat-tag" style="background: rgba(255,255,255,.95)">
+                            <i class="fa-solid fa-{{ $p->category->icon ?? 'newspaper' }}"></i> {{ $p->category->name }}
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-cand-inkSoft mb-2.5">
+                            <i class="fa-regular fa-clock mr-1"></i>{{ $p->published_at?->format('d/m/Y') }}
+                            <span class="mx-2 text-cand-inkMute">|</span>
+                            <i class="fa-regular fa-eye mr-1"></i>{{ number_format($p->views) }}
+                        </div>
+                        <h3 class="font-display text-xl text-cand-navy group-hover:text-cand-red transition leading-tight line-clamp-3">
+                            {{ $p->title }}
+                        </h3>
+                        <p class="mt-3 text-sm text-cand-inkSoft line-clamp-2">{{ $p->excerpt }}</p>
+                    </div>
+                </a>
+            </article>
+            @endforeach
+        </div>
+
+        <div class="text-center mt-10 reveal">
+            <a href="{{ route('posts.index') }}" class="btn-secondary"><i class="fa-solid fa-arrow-right text-xs"></i> Tất cả tin tức</a>
+        </div>
+    </div>
+</section>
+
+{{-- ========== ORNAMENT DIVIDER ========== --}}
+<div class="py-10">
+    @include('partials.ornament-divider')
+</div>
+
+{{-- ========== LÃNH ĐẠO ========== --}}
+<section class="section-white py-16 md:py-20 relative">
+    <div class="absolute inset-x-0 top-0 flag-stripe z-10"></div>
+    <div class="max-w-[1320px] mx-auto px-4">
+        <div class="text-center mb-14 reveal">
+            <span class="kicker center">Tổ chức</span>
+            <h2 class="section-title text-4xl md:text-5xl mt-4">Lãnh đạo <span class="font-display-italic text-cand-red">Bộ Công An</span></h2>
+            <span class="rule-gold center"></span>
+            <p class="text-cand-inkSoft max-w-2xl mx-auto">Tập thể lãnh đạo Bộ Công an nhiệm kỳ 2026 — 2031, kiên định lập trường tư tưởng, thực hiện thắng lợi nhiệm vụ bảo vệ an ninh quốc gia.</p>
+        </div>
+
+        @if($minister)
+        <article class="leader-card reveal tilt-card grid md:grid-cols-12 gap-0 mb-12 overflow-hidden shadow-deep">
+            <div class="md:col-span-5 relative min-h-[28rem] overflow-hidden leader-portrait-wrap">
+                @if($minister->avatar)
+                    <img src="{{ $minister->avatar }}"
+                         alt="{{ $minister->full_name }}"
+                         class="absolute inset-0 w-full h-full object-cover object-top zoom-on-hover"
+                         loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cand-redDark/60 via-transparent to-transparent"></div>
+                @else
+                    @include('partials.leader-portrait-svg', ['leader' => $minister, 'tier' => 'minister'])
+                @endif
+                <div class="absolute bottom-6 left-6 right-6 z-10">
+                    <div class="inline-block px-4 py-1.5 bg-cand-goldLight text-cand-redDark font-bold text-xs uppercase tracking-widest3 shadow-lg badge-pop">{{ $minister->rank }}</div>
+                </div>
+            </div>
+            <div class="md:col-span-7 p-8 md:p-12 bg-white">
+                <span class="kicker">Bộ trưởng &middot; Đương nhiệm</span>
+                <h3 class="font-display text-3xl md:text-4xl text-cand-navy mt-3 leading-tight">{{ $minister->full_name }}</h3>
+                <p class="text-cand-red font-semibold mt-1.5 text-lg">{{ $minister->position }}</p>
+                <span class="rule-gold"></span>
+
+                <dl class="grid sm:grid-cols-2 gap-x-8 gap-y-3.5 text-sm">
+                    <div class="flex items-baseline gap-3"><dt class="text-cand-inkSoft uppercase text-[11px] tracking-widest font-bold w-24 shrink-0">Năm sinh</dt><dd class="text-cand-navy font-semibold">{{ $minister->year_of_birth }}</dd></div>
+                    <div class="flex items-baseline gap-3"><dt class="text-cand-inkSoft uppercase text-[11px] tracking-widest font-bold w-24 shrink-0">Dân tộc</dt><dd class="text-cand-navy font-semibold">{{ $minister->ethnicity }}</dd></div>
+                    <div class="sm:col-span-2 flex items-baseline gap-3"><dt class="text-cand-inkSoft uppercase text-[11px] tracking-widest font-bold w-24 shrink-0">Quê quán</dt><dd class="text-cand-navy font-semibold">{{ $minister->hometown }}</dd></div>
+                    <div class="sm:col-span-2 flex items-baseline gap-3"><dt class="text-cand-inkSoft uppercase text-[11px] tracking-widest font-bold w-24 shrink-0">Đảng</dt><dd class="text-cand-navy font-semibold leading-relaxed">{{ $minister->party_position }}</dd></div>
+                </dl>
+
+                @if($minister->biography)
+                <p class="mt-6 text-cand-inkSoft leading-relaxed text-[15px] border-l-3 border-cand-gold pl-4">{{ $minister->biography }}</p>
+                @endif
+            </div>
+        </article>
+        @endif
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach($deputyMinisters as $leader)
+            <article class="leader-card-v2 reveal delay-{{ ($loop->index % 4) + 1 }}" data-aos="fade-up" data-aos-delay="{{ ($loop->index % 3) * 120 }}">
+                <div class="leader-card-v2__portrait">
+                    @if($leader->avatar)
+                        <img src="{{ $leader->avatar }}" alt="{{ $leader->full_name }}" class="absolute inset-0 w-full h-full object-cover object-top" loading="lazy">
+                    @else
+                        @include('partials.leader-portrait-svg', ['leader' => $leader, 'tier' => 'deputy'])
+                    @endif
+                    <span class="leader-card-v2__rank">{{ $leader->rank }}</span>
+                    <div class="leader-card-v2__name-overlay">
+                        <div class="name">{{ $leader->full_name }}</div>
+                        <div class="pos">{{ $leader->position }}</div>
+                    </div>
+                </div>
+                <div class="leader-card-v2__body">
+                    <h4 class="font-display text-xl text-cand-navy leading-tight">{{ $leader->full_name }}</h4>
+                    <p class="text-xs text-cand-inkSoft mt-1.5">{{ $leader->position }}</p>
+                    <dl class="grid grid-cols-2 gap-x-3 gap-y-1.5 mt-3 pt-3 border-t border-cand-line text-[11px]">
+                        <div class="flex items-center gap-1.5"><i class="fa-solid fa-cake-candles text-cand-gold"></i><span class="text-cand-inkSoft">{{ $leader->year_of_birth }}</span></div>
+                        <div class="flex items-center gap-1.5"><i class="fa-solid fa-user-group text-cand-gold"></i><span class="text-cand-inkSoft">{{ $leader->ethnicity }}</span></div>
+                        <div class="col-span-2 flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-cand-gold"></i><span class="text-cand-inkSoft truncate">{{ $leader->hometown }}</span></div>
+                    </dl>
+                </div>
+            </article>
+            @endforeach
+        </div>
+
+        <div class="text-center mt-12 reveal">
+            <a href="{{ route('about') }}" class="btn-secondary"><i class="fa-solid fa-arrow-right text-xs"></i> Xem chi tiết tổ chức</a>
+        </div>
+    </div>
+</section>
+
+{{-- ========== ORNAMENT DIVIDER ========== --}}
+<div class="py-10">
+    @include('partials.ornament-divider')
+</div>
+
+{{-- ========== TIN THEO CHUYÊN MỤC ========== --}}
+<section class="section-paper cat-section py-16 md:py-20">
+    <div class="max-w-[1320px] mx-auto px-4 relative z-10">
+        <div class="text-center mb-12 reveal">
+            <span class="kicker center">Chuyên mục</span>
+            <h2 class="section-title text-4xl md:text-5xl mt-4">Tin theo <span class="font-display-italic text-cand-red">chủ đề</span></h2>
+            <span class="rule-gold center"></span>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10">
+            @foreach($categoriesWithPosts as $cat)
+            <div class="reveal">
+                <div class="flex items-center justify-between border-b-2 border-cand-navy pb-3 mb-5">
+                    <div class="flex items-center gap-3">
+                        <span class="cat-mark" style="background: {{ $cat->color }}"></span>
+                        <h3 class="cat-name">{{ $cat->name }}</h3>
+                    </div>
+                    <a href="{{ route('categories.show', $cat->slug) }}" class="btn-ghost text-[11px]">Xem thêm <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                </div>
+                <ul class="space-y-4">
+                    @foreach($cat->recentPosts as $p)
+                    <li>
+                        <a href="{{ route('posts.show', $p->slug) }}" class="group flex gap-4">
+                            <div class="shrink-0 w-24 h-24 relative overflow-hidden border border-cand-line">
+                                @if($p->thumbnail)
+                                    <img src="{{ $p->thumbnail }}" alt="" loading="lazy"
+                                         class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                @else
+                                    <div class="absolute inset-0"
+                                         style="background: linear-gradient(135deg, {{ $cat->color }}, #0e1b30);">
+                                        <i class="fa-solid fa-{{ $cat->icon ?? 'newspaper' }} absolute inset-0 m-auto text-white/45 text-2xl"></i>
+                                    </div>
+                                @endif
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="headline-link text-[15px] line-clamp-2 leading-snug">{{ $p->title }}</h4>
+                                <div class="text-xs text-cand-inkSoft mt-1.5">
+                                    <i class="fa-regular fa-clock mr-1"></i>{{ $p->published_at?->diffForHumans() }}
+                                    <span class="mx-1.5 text-cand-inkMute">·</span>
+                                    <i class="fa-regular fa-eye mr-1"></i>{{ number_format($p->views) }}
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    @endforeach
+                </ul>
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+{{-- ========== DỊCH VỤ CÔNG ========== --}}
+<section class="section-white py-16 md:py-20 relative">
+    <div class="max-w-[1320px] mx-auto px-4">
+        <div class="flex items-end justify-between flex-wrap gap-4 mb-12 reveal">
+            <div>
+                <span class="kicker">Đề án 06 &middot; Chính phủ số</span>
+                <h2 class="section-title text-4xl md:text-5xl mt-4">Dịch vụ công <span class="font-display-italic text-cand-red">trực tuyến</span></h2>
+                <span class="rule-gold"></span>
+                <p class="text-cand-inkSoft max-w-2xl">Đơn giản hoá thủ tục hành chính, phục vụ Nhân dân và doanh nghiệp 24/7.</p>
+            </div>
+            <a href="{{ route('services') }}" class="btn-secondary">Tất cả dịch vụ <i class="fa-solid fa-arrow-right text-xs"></i></a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            @foreach($services as $svc)
+            <a href="{{ $svc->url ?? route('services') }}" target="_blank" rel="noopener"
+               class="service-card reveal group block"
+               style="--service-tint: {{ $svc->color }}1a">
+                <div class="w-14 h-14 grid place-items-center mb-5 border border-cand-line relative z-10"
+                     style="background: linear-gradient(135deg, {{ $svc->color }}15, #fff); color: {{ $svc->color }}">
+                    <i class="fa-solid fa-{{ $svc->icon ?? 'bolt' }} text-xl"></i>
+                </div>
+                <h3 class="font-display text-lg text-cand-navy group-hover:text-cand-red transition leading-tight relative z-10">{{ $svc->name }}</h3>
+                <p class="mt-2.5 text-sm text-cand-inkSoft line-clamp-2 leading-relaxed relative z-10">{{ $svc->description }}</p>
+                <div class="mt-5 pt-3 border-t border-cand-line text-cand-red text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 relative z-10">
+                    Truy cập <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition"></i>
+                </div>
+            </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+{{-- ========== ĐƠN VỊ ========== --}}
+<section class="section-paper py-16 md:py-20">
+    <div class="max-w-[1320px] mx-auto px-4 relative z-10">
+        <div class="text-center mb-12 reveal">
+            <span class="kicker center">Cơ cấu tổ chức</span>
+            <h2 class="section-title text-4xl md:text-5xl mt-4">Các đơn vị <span class="font-display-italic text-cand-red">trực thuộc</span></h2>
+            <span class="rule-gold center"></span>
+            <p class="text-cand-inkSoft max-w-2xl mx-auto">Theo Nghị định số <strong class="text-cand-red">02/2025/NĐ-CP</strong> của Chính phủ về chức năng, nhiệm vụ, cơ cấu tổ chức Bộ Công an.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            @foreach($departments as $d)
+            <div class="dept-tile reveal group">
+                <div class="dept-tile-icon">
+                    <i class="fa-solid fa-{{ $d->icon ?? 'building-shield' }} text-base"></i>
+                </div>
+                <div class="min-w-0">
+                    @if($d->short_name)
+                    <span class="inline-block text-[10px] tracking-widest font-bold text-cand-gold bg-cand-cream px-2 py-0.5 mb-1">{{ $d->short_name }}</span>
+                    @endif
+                    <h4 class="text-sm font-semibold text-cand-navy leading-snug group-hover:text-cand-red transition">{{ $d->name }}</h4>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+{{-- ========== QUOTE / CTA ========== --}}
+<section class="quote-section py-24 relative">
+    <div class="max-w-[900px] mx-auto px-4 text-center relative reveal">
+        <div class="wax-seal mx-auto mb-8">
+            <i class="fa-solid fa-star"></i>
+        </div>
+        <p class="font-display text-3xl md:text-5xl text-white leading-[1.15]">
+            Vì An ninh Tổ quốc &mdash;<br>
+            <span class="font-display-italic text-cand-goldLight">Vì cuộc sống bình yên của Nhân Dân.</span>
+        </p>
+        <div class="mt-8 mx-auto" style="height: 5px; width: 100px; position: relative;">
+            <span style="position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--cand-gold-light);"></span>
+            <span style="position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: var(--cand-gold-light); opacity: .55;"></span>
+        </div>
+        <p class="mt-7 text-white/85 max-w-xl mx-auto leading-relaxed text-base font-medium">
+            Cổng thông tin điện tử Bộ Công an sẵn sàng phục vụ Nhân dân 24/7. Mọi phản ánh, kiến nghị xin gửi qua kênh chính thức.
+        </p>
+        <div class="mt-9 flex flex-wrap justify-center gap-3">
+            <a href="{{ route('contact') }}" class="btn-primary"><i class="fa-solid fa-paper-plane"></i> Gửi phản ánh</a>
+            <a href="https://dichvucong.bocongan.gov.vn" target="_blank" rel="noopener" class="btn-gold-outline">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Cổng dịch vụ công
+            </a>
+            <button type="button" class="btn-secondary bs-btn"
+                    data-bs-toggle="modal" data-bs-target="#newsletterModal"
+                    style="background:transparent;border:1px solid rgba(254,212,42,.45);color:#fde047;font-weight:600;padding:.85rem 1.5rem;">
+                <i class="fa-solid fa-envelope-open-text"></i> Đăng ký nhận tin
+            </button>
+        </div>
+    </div>
+</section>
+
+{{-- ============= BOOTSTRAP MODAL: TỐ GIÁC TỘI PHẠM ============= --}}
+<div class="modal fade" id="crimeReportModal" tabindex="-1" aria-labelledby="crimeReportLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title d-flex align-items-center gap-2" id="crimeReportLabel">
+                    <i class="fa-solid fa-bullhorn"></i> Tố giác tội phạm
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="alert alert-warning border-0 mb-4" style="background:#fef3c7;color:#7c2d12;">
+                    <i class="fa-solid fa-shield-halved me-2"></i>
+                    <strong>Cam kết bảo mật:</strong> Thông tin của bạn được mã hoá và chỉ cán bộ có thẩm quyền tiếp cận. Bạn có thể tố giác ẩn danh.
+                </div>
+                <form action="{{ route('crime-reports.store') }}" method="POST">
+                    @csrf
+                    <input type="hidden" name="anonymous" value="0">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-uppercase small">Họ và tên</label>
+                            <input type="text" name="reporter_name" class="form-control form-control-lg" placeholder="Nguyễn Văn A">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-uppercase small">Số điện thoại</label>
+                            <input type="tel" name="reporter_phone" class="form-control form-control-lg" placeholder="09xx xxx xxx">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold text-uppercase small">Loại tố giác <span class="text-danger">*</span></label>
+                            <select name="type" required class="form-select form-select-lg">
+                                <option value="">— Chọn loại —</option>
+                                <option value="ma-tuy">Ma tuý</option>
+                                <option value="trom-cap">Trộm cắp / Cướp giật</option>
+                                <option value="lua-dao">Lừa đảo / Lừa đảo công nghệ</option>
+                                <option value="bao-luc">Bạo lực gia đình</option>
+                                <option value="khac">Vấn đề khác</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold text-uppercase small">Địa điểm xảy ra</label>
+                            <input type="text" name="location" class="form-control form-control-lg" placeholder="Ví dụ: Số 12, đường X, quận Y, Hà Nội">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold text-uppercase small">Mô tả vụ việc <span class="text-danger">*</span></label>
+                            <textarea name="description" required rows="4" class="form-control" placeholder="Mô tả chi tiết: thời gian, nhân vật, hành vi, dấu hiệu nghi vấn..."></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer" style="background:#f8fafc;">
+                <button type="button" class="btn btn-secondary bs-btn" data-bs-dismiss="modal">Huỷ</button>
+                <button type="submit" form="" class="btn btn-primary bs-btn" onclick="this.closest('.modal-content').querySelector('form').submit();">
+                    <i class="fa-solid fa-paper-plane me-2"></i>Gửi tố giác
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{-- ============= BOOTSTRAP MODAL: NEWSLETTER ============= --}}
+<div class="modal fade" id="newsletterModal" tabindex="-1" aria-labelledby="newsletterLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title d-flex align-items-center gap-2" id="newsletterLabel">
+                    <i class="fa-solid fa-envelope-open-text"></i> Đăng ký nhận tin
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body p-4 text-center">
+                <i class="fa-solid fa-paper-plane text-cand-red" style="font-size:48px;margin-bottom:1rem;"></i>
+                <p class="text-cand-inkSoft mb-4">Nhận thông báo về tin tức, cảnh báo và văn bản mới qua email của bạn.</p>
+                <form id="newsletterForm" action="{{ route('newsletter.subscribe') }}" method="POST">
+                    @csrf
+                    <div class="input-group input-group-lg">
+                        <input type="email" name="email" required class="form-control" placeholder="email@example.com">
+                        <button class="btn btn-primary bs-btn" type="submit">Đăng ký</button>
+                    </div>
+                    <p class="text-cand-inkSoft small mt-3 mb-0">Chúng tôi tôn trọng quyền riêng tư — không spam, có thể huỷ bất kỳ lúc nào.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{-- ============= TOAST NOTIFICATIONS ============= --}}
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 10000;">
+    @if(session('success'))
+    <div class="toast align-items-center success" role="alert" data-bs-autoshow="true">
+        <div class="toast-header">
+            <i class="fa-solid fa-circle-check text-success me-2"></i>
+            <strong class="me-auto">Thành công</strong>
+            <small>Vừa xong</small>
+            <button type="button" class="btn-close ms-2" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">{{ session('success') }}</div>
+    </div>
+    @endif
+    @if(session('error'))
+    <div class="toast align-items-center" role="alert" data-bs-autoshow="true">
+        <div class="toast-header">
+            <i class="fa-solid fa-circle-exclamation text-danger me-2"></i>
+            <strong class="me-auto">Lỗi</strong>
+            <button type="button" class="btn-close ms-2" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">{{ session('error') }}</div>
+    </div>
+    @endif
+</div>
+@endsection

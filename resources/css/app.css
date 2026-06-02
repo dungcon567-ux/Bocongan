@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    /* Fonts */
+    --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, sans-serif;
+    --font-serif: 'Be Vietnam Pro', system-ui, sans-serif;
+    --font-cormorant: 'Be Vietnam Pro', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* CAND color palette */
+    --color-cand-red: #a8071a;
+    --color-cand-redDark: #7a0712;
+    --color-cand-redInk: #4a060e;
+    --color-cand-redLight: #cf2238;
+    --color-cand-gold: #b8860b;
+    --color-cand-goldLight: #d4a017;
+    --color-cand-goldSoft: #c9a876;
+    --color-cand-goldDeep: #7c5c10;
+    --color-cand-navy: #0d1929;
+    --color-cand-navyDark: #070e1a;
+    --color-cand-navyLight: #1f3656;
+    --color-cand-cream: #f5f3ec;
+    --color-cand-cream2: #efeadb;
+    --color-cand-paper: #f4f5f7;
+    --color-cand-ink: #020617;
+    --color-cand-inkStrong: #0f172a;
+    --color-cand-inkSoft: #334155;
+    --color-cand-inkMute: #64748b;
+    --color-cand-line: #cbd5e1;
+    --color-cand-lineSoft: #e2e8f0;
+
+    /* Custom shadows */
+    --shadow-editorial: 0 1px 0 rgba(14,27,48,.06), 0 8px 24px -10px rgba(14,27,48,.08);
+    --shadow-editorialHover: 0 2px 0 rgba(14,27,48,.08), 0 24px 40px -16px rgba(14,27,48,.18);
+    --shadow-crest: 0 16px 40px -10px rgba(184,15,31,.35);
+    --shadow-deep: 0 30px 60px -20px rgba(14,27,48,.25);
+
+    /* Letter spacing */
+    --tracking-widest2: .22em;
+    --tracking-widest3: .28em;
+}

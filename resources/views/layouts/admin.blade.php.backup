@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#0d1929">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>@yield('title', 'Tổng quan') · Quản trị Bộ Công an</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#a8071a',
+                            redDark: '#7a0712',
+                            redLight: '#cf2238',
+                            gold: '#d4a017',
+                            goldLight: '#fde047',
+                            navy: '#0d1929',
+                            navyDark: '#070e1a',
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+
+    @verbatim
+    <style>
+        :root {
+            --brand-red: #a8071a;
+            --brand-navy: #0d1929;
+            --brand-navy-dark: #070e1a;
+        }
+        * { -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: linear-gradient(180deg, #0d1929 0%, #070e1a 100%);
+            color: #cbd5e1;
+            box-shadow: 4px 0 24px -12px rgba(15,23,42,.18);
+        }
+        .sidebar-brand {
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+        .sidebar-section {
+            color: rgba(255,255,255,.4);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            padding: 1rem 1.25rem .5rem;
+        }
+        .sidebar-link {
+            display: flex; align-items: center; gap: .75rem;
+            padding: .65rem 1.25rem;
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all .15s;
+            border-left: 3px solid transparent;
+            position: relative;
+        }
+        .sidebar-link i:first-child { width: 20px; text-align: center; color: #94a3b8; }
+        .sidebar-link:hover {
+            background: rgba(255,255,255,.05);
+            color: #fff;
+        }
+        .sidebar-link:hover i:first-child { color: #fde047; }
+        .sidebar-link.active {
+            background: linear-gradient(90deg, rgba(168,7,26,.25), transparent);
+            color: #fff;
+            border-left-color: var(--brand-red);
+        }
+        .sidebar-link.active i:first-child { color: #fde047; }
+        .sidebar-link .badge {
+            margin-left: auto;
+            background: rgba(255,255,255,.08);
+            color: #cbd5e1;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .sidebar-link.active .badge { background: var(--brand-red); color: #fff; }
+
+        /* Topbar */
+        .topbar {
+            background: rgba(255,255,255,.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* Cards */
+        .card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(15,23,42,.04), 0 0 0 1px rgba(15,23,42,.02);
+        }
+        .card-padded { padding: 1.5rem; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; gap: .5rem;
+            padding: .55rem 1rem;
+            font-size: 13.5px;
+            font-weight: 600;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            transition: all .15s;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--brand-red);
+            color: #fff;
+            border-color: var(--brand-red);
+        }
+        .btn-primary:hover { background: #7a0712; }
+        .btn-secondary {
+            background: #fff;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+        .btn-secondary:hover { background: #f8fafc; border-color: #94a3b8; }
+        .btn-danger {
+            background: #fff;
+            color: #dc2626;
+            border-color: #fecaca;
+        }
+        .btn-danger:hover { background: #fef2f2; border-color: #ef4444; }
+        .btn-ghost {
+            color: #475569;
+            background: transparent;
+        }
+        .btn-ghost:hover { background: #f1f5f9; color: #0f172a; }
+
+        /* Form */
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: .6rem .85rem;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #0f172a;
+            transition: border-color .15s, box-shadow .15s;
+        }
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--brand-red);
+            box-shadow: 0 0 0 3px rgba(168,7,26,.08);
+        }
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: .35rem;
+        }
+        .form-help { font-size: 12px; color: #64748b; margin-top: .25rem; }
+        .form-error { font-size: 12px; color: #dc2626; margin-top: .25rem; }
+
+        /* Table */
+        .table { width: 100%; }
+        .table th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: #64748b;
+            padding: .85rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+        .table td {
+            padding: .9rem 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+            color: #0f172a;
+            vertical-align: middle;
+        }
+        .table tbody tr:hover { background: #f8fafc; }
+        .table tbody tr:last-child td { border-bottom: 0; }
+
+        /* Badge */
+        .badge {
+            display: inline-flex; align-items: center; gap: .3rem;
+            padding: .15rem .55rem;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 999px;
+            line-height: 1.4;
+        }
+        .badge-green  { background: #dcfce7; color: #166534; }
+        .badge-red    { background: #fee2e2; color: #991b1b; }
+        .badge-yellow { background: #fef3c7; color: #92400e; }
+        .badge-blue   { background: #dbeafe; color: #1e40af; }
+        .badge-gray   { background: #f1f5f9; color: #475569; }
+
+        /* Toggle switch */
+        .toggle {
+            position: relative;
+            display: inline-flex;
+            width: 40px; height: 22px;
+            cursor: pointer;
+        }
+        .toggle input { display: none; }
+        .toggle-slider {
+            width: 100%; height: 100%;
+            background: #cbd5e1;
+            border-radius: 999px;
+            transition: background .2s;
+            position: relative;
+        }
+        .toggle-slider::after {
+            content: '';
+            position: absolute;
+            top: 2px; left: 2px;
+            width: 18px; height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            transition: transform .2s;
+            box-shadow: 0 1px 2px rgba(0,0,0,.2);
+        }
+        .toggle input:checked + .toggle-slider { background: var(--brand-red); }
+        .toggle input:checked + .toggle-slider::after { transform: translateX(18px); }
+
+        /* Alert */
+        .alert {
+            padding: .85rem 1rem;
+            border-radius: 6px;
+            display: flex; align-items: flex-start; gap: .75rem;
+            font-size: 14px;
+            margin-bottom: 1rem;
+        }
+        .alert-success { background: #dcfce7; color: #166534; border-left: 4px solid #16a34a; }
+        .alert-error   { background: #fee2e2; color: #991b1b; border-left: 4px solid #dc2626; }
+        .alert-info    { background: #dbeafe; color: #1e40af; border-left: 4px solid #2563eb; }
+
+        /* KPI Card */
+        .kpi {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: 0 1px 3px rgba(15,23,42,.04);
+            transition: all .2s;
+        }
+        .kpi:hover { box-shadow: 0 8px 20px -8px rgba(15,23,42,.15); transform: translateY(-2px); }
+        .kpi-icon {
+            width: 44px; height: 44px;
+            border-radius: 8px;
+            display: grid; place-items: center;
+            font-size: 18px;
+        }
+        .kpi-num {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
+            line-height: 1;
+            color: #0f172a;
+            font-feature-settings: "tnum";
+            letter-spacing: -0.045em;
+        }
+
+        /* iOS form zoom prevent */
+        input, select, textarea, button { font-size: 16px; }
+        @media (min-width: 640px) {
+            input.form-input, select.form-select, textarea.form-textarea { font-size: 14px; }
+        }
+
+        /* Mobile responsive sidebar */
+        @media (max-width: 1023px) {
+            .sidebar {
+                position: fixed; top: 0; bottom: 0; left: 0;
+                width: 280px; max-width: 85vw; z-index: 50;
+                transform: translateX(-100%);
+                transition: transform .3s ease-out;
+                box-shadow: 4px 0 28px -8px rgba(0,0,0,.25);
+            }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay {
+                position: fixed; inset: 0;
+                background: rgba(15,23,42,.55);
+                backdrop-filter: blur(2px);
+                z-index: 49;
+                display: none;
+            }
+            .sidebar.open ~ .sidebar-overlay,
+            .sidebar.open + .sidebar-overlay { display: block; }
+        }
+
+        /* Tables on mobile - horizontal scroll wrapper */
+        .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .table-wrap table { min-width: 640px; }
+
+        @media (max-width: 768px) {
+            /* Topbar gọn hơn */
+            .topbar { padding: 10px 12px !important; }
+            .topbar h1 { font-size: 16px !important; }
+            .topbar .text-\[11px\] { font-size: 10px !important; }
+
+            /* Cards padding nhỏ */
+            .card-padded { padding: 1rem !important; }
+            .kpi { padding: 1rem; }
+            .kpi-num { font-size: 1.6rem !important; }
+
+            /* Buttons */
+            .btn { padding: .65rem 1rem; min-height: 40px; }
+
+            /* Table on mobile - smaller padding */
+            .table th { padding: .6rem .65rem; font-size: 10px; }
+            .table td { padding: .65rem .65rem; font-size: 13px; }
+
+            /* Forms full width */
+            .form-input, .form-select, .form-textarea { padding: .7rem .85rem; }
+
+            /* Main content padding */
+            main.flex-1 { padding: 12px !important; }
+        }
+
+        /* Tables card layout on very small screens */
+        @media (max-width: 640px) {
+            .table-cards thead { display: none; }
+            .table-cards tbody tr {
+                display: block;
+                padding: .8rem 1rem;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .table-cards tbody tr:hover { background: transparent; }
+            .table-cards tbody td {
+                display: flex; justify-content: space-between; align-items: center;
+                gap: 1rem; padding: .35rem 0;
+                border: 0; text-align: right;
+                white-space: normal;
+            }
+            .table-cards tbody td::before {
+                content: attr(data-label);
+                font-weight: 700;
+                font-size: 11px;
+                text-transform: uppercase;
+                letter-spacing: .06em;
+                color: #64748b;
+                text-align: left;
+                flex-shrink: 0;
+            }
+            .table-cards tbody td.cell-full {
+                display: block; text-align: left;
+                padding-bottom: .5rem;
+                border-bottom: 1px dashed #e2e8f0;
+                margin-bottom: .5rem;
+            }
+            .table-cards tbody td.cell-full::before { display: block; margin-bottom: .25rem; }
+        }
+
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+    @endverbatim
+    @yield('extra_css')
+</head>
+<body>
+
+<div class="min-h-screen flex">
+
+    {{-- ============= SIDEBAR ============= --}}
+    @php($cur = request()->route()?->getName())
+    <aside id="sidebar" class="sidebar w-64 lg:w-64 flex-shrink-0 flex flex-col">
+        <div class="sidebar-brand p-5 flex items-center gap-3">
+            <img src="/images/emblem/cand-emblem.svg" alt="" class="w-10 h-10">
+            <div class="leading-tight">
+                <div class="font-display text-white text-lg leading-tight">Bộ Công an</div>
+                <div class="text-[10px] text-white/50 uppercase tracking-widest font-bold">Quản trị</div>
+            </div>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-3">
+            <a href="{{ route('admin.dashboard') }}" class="sidebar-link {{ $cur === 'admin.dashboard' ? 'active' : '' }}">
+                <i class="fa-solid fa-gauge-high"></i> Tổng quan
+            </a>
+
+            <div class="sidebar-section">Nội dung</div>
+            <a href="{{ route('admin.posts.index') }}" class="sidebar-link {{ str_starts_with((string)$cur, 'admin.posts.') ? 'active' : '' }}">
+                <i class="fa-solid fa-newspaper"></i> Bài viết
+                <span class="badge">{{ $sidebarCounts['posts'] ?? 0 }}</span>
+            </a>
+            <a href="{{ route('admin.categories.index') }}" class="sidebar-link {{ str_starts_with((string)$cur, 'admin.categories.') ? 'active' : '' }}">
+                <i class="fa-solid fa-layer-group"></i> Chuyên mục
+                <span class="badge">{{ $sidebarCounts['categories'] ?? 0 }}</span>
+            </a>
+            <a href="{{ route('admin.banners.index') }}" class="sidebar-link {{ str_starts_with((string)$cur, 'admin.banners.') ? 'active' : '' }}">
+                <i class="fa-solid fa-images"></i> Banner
+                <span class="badge">{{ $sidebarCounts['banners'] ?? 0 }}</span>
+            </a>
+
+            <div class="sidebar-section">Tổ chức</div>
+            <a href="{{ route('admin.leaders.index') }}" class="sidebar-link {{ str_starts_with((string)$cur, 'admin.leaders.') ? 'active' : '' }}">
+                <i class="fa-solid fa-user-tie"></i> Lãnh đạo
+                <span class="badge">{{ $sidebarCounts['leaders'] ?? 0 }}</span>
+            </a>
+            <a href="{{ route('admin.departments.index') }}" class="sidebar-link {{ str_starts_with((string)$cur, 'admin.departments.') ? 'active' : '' }}">
+                <i class="fa-solid fa-sitemap"></i> Đơn vị
+                <span class="badge">{{ $sidebarCounts['departments'] ?? 0 }}</span>
+            </a>
+
+            <div class="sidebar-section">Dịch vụ</div>
+            <a href="{{ route('admin.services.index') }}" class="sidebar-link {{ str_starts_with((string)$cur, 'admin.services.') ? 'active' : '' }}">
+                <i class="fa-solid fa-bolt"></i> Dịch vụ công
+                <span class="badge">{{ $sidebarCounts['services'] ?? 0 }}</span>
+            </a>
+            <a href="{{ route('admin.hotlines.index') }}" class="sidebar-link {{ str_starts_with((string)$cur, 'admin.hotlines.') ? 'active' : '' }}">
+                <i class="fa-solid fa-phone-volume"></i> Đường dây nóng
+                <span class="badge">{{ $sidebarCounts['hotlines'] ?? 0 }}</span>
+            </a>
+            <a href="{{ route('admin.documents.index') }}" class="sidebar-link {{ str_starts_with((string)$cur, 'admin.documents.') ? 'active' : '' }}">
+                <i class="fa-solid fa-scroll"></i> Văn bản pháp luật
+                <span class="badge">{{ $sidebarCounts['documents'] ?? 0 }}</span>
+            </a>
+
+            <div class="sidebar-section">Tương tác công dân</div>
+            <a href="{{ route('admin.crime-reports.index') }}" class="sidebar-link {{ str_starts_with((string)$cur, 'admin.crime-reports.') ? 'active' : '' }}">
+                <i class="fa-solid fa-bullhorn"></i> Tố giác tội phạm
+                @if(($sidebarCounts['crime_new'] ?? 0) > 0)
+                <span class="badge" style="background: #dc2626; color: #fff">{{ $sidebarCounts['crime_new'] }} mới</span>
+                @else
+                <span class="badge">{{ $sidebarCounts['crime_reports'] ?? 0 }}</span>
+                @endif
+            </a>
+            <a href="{{ route('admin.subscribers.index') }}" class="sidebar-link {{ str_starts_with((string)$cur, 'admin.subscribers.') ? 'active' : '' }}">
+                <i class="fa-solid fa-envelope-open-text"></i> Đăng ký nhận tin
+                <span class="badge">{{ $sidebarCounts['subscribers'] ?? 0 }}</span>
+            </a>
+
+            <div class="sidebar-section">Hệ thống</div>
+            <a href="{{ route('admin.settings.index') }}" class="sidebar-link {{ str_starts_with((string)$cur, 'admin.settings.') ? 'active' : '' }}">
+                <i class="fa-solid fa-gear"></i> Cấu hình
+            </a>
+            <a href="{{ route('home') }}" target="_blank" class="sidebar-link">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem trang chủ
+            </a>
+        </nav>
+
+        <div class="p-3 border-t border-white/10">
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button class="w-full sidebar-link rounded-md hover:bg-rose-900/40">
+                    <i class="fa-solid fa-arrow-right-from-bracket text-rose-400"></i> Đăng xuất
+                </button>
+            </form>
+        </div>
+    </aside>
+    <div class="sidebar-overlay" onclick="document.getElementById('sidebar').classList.remove('open')"></div>
+
+    {{-- ============= MAIN ============= --}}
+    <div class="flex-1 flex flex-col min-w-0">
+
+        {{-- Topbar --}}
+        <header class="topbar sticky top-0 z-40 px-3 lg:px-6 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 md:gap-3 min-w-0 flex-1">
+                <button onclick="document.getElementById('sidebar').classList.toggle('open')"
+                        class="lg:hidden text-slate-700 text-xl shrink-0 p-1" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+                <div class="min-w-0">
+                    <div class="text-[10px] md:text-[11px] uppercase tracking-widest text-slate-500 font-bold truncate">@yield('breadcrumb', 'Quản trị')</div>
+                    <h1 class="font-bold text-slate-900 text-base md:text-lg truncate">@yield('page_title', 'Tổng quan')</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="{{ route('home') }}" target="_blank" class="hidden md:inline-flex btn btn-ghost text-xs">
+                    <i class="fa-solid fa-globe"></i> Xem website
+                </a>
+                <div class="hidden md:block w-px h-6 bg-slate-200"></div>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-red to-brand-redDark grid place-items-center text-white font-bold text-sm">
+                        {{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
+                    </div>
+                    <div class="hidden md:block leading-tight">
+                        <div class="text-sm font-semibold text-slate-900">{{ auth()->user()->name }}</div>
+                        <div class="text-[11px] text-slate-500">{{ auth()->user()->email }}</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        {{-- Flash messages --}}
+        @if(session('success') || session('error'))
+        <div class="px-4 lg:px-6 pt-4">
+            @if(session('success'))
+            <div class="alert alert-success">
+                <i class="fa-solid fa-circle-check mt-0.5"></i>
+                <div>{{ session('success') }}</div>
+            </div>
+            @endif
+            @if(session('error'))
+            <div class="alert alert-error">
+                <i class="fa-solid fa-triangle-exclamation mt-0.5"></i>
+                <div>{{ session('error') }}</div>
+            </div>
+            @endif
+        </div>
+        @endif
+
+        {{-- Page content --}}
+        <main class="flex-1 p-4 lg:p-6">
+            @yield('content')
+        </main>
+    </div>
+</div>
+
+@yield('extra_js')
+</body>
+</html>
