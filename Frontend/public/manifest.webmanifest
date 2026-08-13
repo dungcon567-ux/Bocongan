@@ -1,0 +1,38 @@
+{
+    "name": "Bộ Công an Việt Nam",
+    "short_name": "Bộ Công an",
+    "description": "Cổng thông tin điện tử chính thức của Bộ Công an Việt Nam — tin tức, văn bản, dịch vụ công, tố giác tội phạm.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#06080f",
+    "theme_color": "#a8071a",
+    "lang": "vi",
+    "scope": "/",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "/images/emblem/cand-emblem.svg",
+            "type": "image/svg+xml",
+            "sizes": "any",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["government", "news", "public services"],
+    "shortcuts": [
+        {
+            "name": "Tin tức",
+            "url": "/tin-tuc",
+            "description": "Tin tức và hoạt động"
+        },
+        {
+            "name": "Tố giác tội phạm",
+            "url": "/to-giac",
+            "description": "Gửi tin báo tố giác"
+        },
+        {
+            "name": "Dịch vụ công",
+            "url": "/dich-vu-cong",
+            "description": "Dịch vụ công trực tuyến"
+        }
+    ]
+}

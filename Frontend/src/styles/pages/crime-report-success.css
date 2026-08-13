@@ -1,0 +1,15 @@
+﻿
+.success-orb, .warn-orb { width: 96px; height: 96px; margin: 0 auto 2rem; display: grid; place-items: center; border-radius: 50%; font-size: 2.4rem; box-shadow: 0 20px 50px rgba(0,0,0,.4); animation: orbIn .9s cubic-bezier(.2,.8,.2,1) both; position: relative; }
+.success-orb { background: linear-gradient(135deg, rgba(34,197,94,.25), rgba(22,163,74,.15)); color: #4ade80; border: 2px solid rgba(34,197,94,.4); }
+.success-orb::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid rgba(34,197,94,.2); animation: orbRing 2.5s ease-out infinite; }
+.warn-orb { background: linear-gradient(135deg, rgba(254,212,42,.25), rgba(212,160,23,.15)); color: var(--d-gold); border: 2px solid var(--d-line-hot); }
+@keyframes orbIn { from { transform: scale(.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes orbRing { 0% { transform: scale(.95); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+
+.case-no-box { background: linear-gradient(135deg, rgba(168,7,26,.18), rgba(74,6,14,.3)); border: 1px solid var(--d-line-hot); border-radius: 16px; padding: 1.8rem; margin: 2rem auto; max-width: 420px; backdrop-filter: blur(20px); }
+.cnb-label { font-size: 10px; color: var(--d-gold); font-weight: 800; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .8rem; }
+.cnb-code { font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; font-weight: 700; color: #fff; letter-spacing: .15em; margin-bottom: .8rem; word-break: break-all; }
+.cnb-meta { font-size: 12px; color: var(--d-text); margin-bottom: .5rem; }
+.cnb-meta strong { color: var(--d-gold); }
+.cnb-hint { font-size: 11px; color: var(--d-text-mute); line-height: 1.5; }
+

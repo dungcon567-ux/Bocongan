@@ -1,0 +1,21 @@
+﻿
+.search-form { position: relative; max-width: 720px; margin: 2rem auto 0; background: var(--d-glass); border: 1px solid var(--d-line); border-radius: 999px; padding: .5rem; display: flex; align-items: center; gap: .5rem; backdrop-filter: blur(20px); box-shadow: 0 16px 40px -16px rgba(0,0,0,.5); transition: border-color .25s; }
+.search-form:focus-within { border-color: var(--d-line-hot); box-shadow: 0 24px 60px -16px rgba(0,0,0,.6), 0 0 0 3px rgba(254,212,42,.1); }
+.search-form i.fa-magnifying-glass { color: var(--d-gold); padding: 0 .5rem 0 1.2rem; font-size: 15px; }
+.search-form input { flex: 1; background: transparent; border: 0; outline: 0; color: #fff; font-size: 15px; padding: .9rem .5rem; }
+.search-form input::placeholder { color: rgba(255,255,255,.4); }
+
+.search-posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+.search-post { background: var(--d-glass); border: 1px solid var(--d-line); border-radius: 14px; overflow: hidden; backdrop-filter: blur(20px); text-decoration: none; color: inherit; transition: transform .4s, border-color .3s, box-shadow .35s; display: flex; flex-direction: column; }
+.search-post:hover { transform: translateY(-5px); border-color: var(--d-line-hot); box-shadow: 0 20px 40px -16px rgba(0,0,0,.5); }
+.sp-thumb { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--d-navy); }
+.sp-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s; }
+.search-post:hover .sp-thumb img { transform: scale(1.06); }
+.sp-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255,255,255,.25); font-size: 2.5rem; }
+.sp-body { padding: 1rem 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; }
+.sp-cat { font-size: 10px; color: var(--d-gold); text-transform: uppercase; letter-spacing: .15em; font-weight: 800; }
+.sp-body h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 14px; color: #fff; line-height: 1.35; margin: .5rem 0 .7rem; transition: color .2s; flex: 1; }
+.search-post:hover h3 { color: var(--d-gold); }
+.sp-meta { font-size: 11px; color: var(--d-text-mute); }
+.sp-meta i { color: var(--d-gold); margin-right: .25rem; }
+

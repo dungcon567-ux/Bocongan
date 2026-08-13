@@ -1,0 +1,9 @@
+﻿
+        body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+        .font-display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.035em; }
+        .login-bg {
+            background:
+                linear-gradient(135deg, rgba(13,25,41,.85) 0%, rgba(74,6,14,.78) 50%, rgba(122,7,18,.85) 100%),
+                url('/images/banners/ho-chi-minh-mausoleum.jpg') center/cover no-repeat;
+        }
+    

@@ -1,0 +1,2 @@
+# Backend chỉ trả JSON — không còn view Blade nào.
+# Thư mục được giữ lại vì Laravel vẫn khai báo đường dẫn view mặc định.

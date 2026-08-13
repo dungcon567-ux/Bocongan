@@ -1,58 +1,164 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Cổng thông tin điện tử Bộ Công an
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Dự án được tách thành **hai ứng dụng độc lập** chạy song song:
 
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```
+Bocongan/
+├── Backend/     Laravel 13 — API JSON thuần + phục vụ ảnh tải lên
+└── Frontend/    Next.js 15 — giao diện SSR (công khai) + SPA (quản trị)
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+| | Backend | Frontend |
+|---|---|---|
+| Công nghệ | Laravel 13, PHP 8.3+, MySQL | Next.js 15 (App Router), React 19 |
+| Cổng mặc định | `8000` | `3000` |
+| Trách nhiệm | Dữ liệu, xác thực, upload | Toàn bộ HTML, SEO, giao diện |
+| Xác thực | Sanctum personal access token | Lưu token ở `localStorage` |
 
-## Contributing
+Backend **không còn** view Blade nào. Toàn bộ giao diện cũ được lưu trữ ở
+`_legacy-blade/` để đối chiếu — có thể xoá khi đã nghiệm thu.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Chạy ở máy cá nhân
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Cần **hai terminal**.
 
-## Security Vulnerabilities
+### 1. Backend
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+cd Backend
+composer install
+cp .env.example .env          # rồi điền thông tin MySQL
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve --host=127.0.0.1 --port=8000
+```
 
-## License
+Biến môi trường quan trọng trong `Backend/.env`:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```dotenv
+APP_URL=http://127.0.0.1:8000                 # dùng sinh URL tuyệt đối cho ảnh
+FRONTEND_URL=http://localhost:3000            # origin được phép gọi API (CORS)
+APP_LOCALE=vi
+```
+
+### 2. Frontend
+
+```bash
+cd Frontend
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+`Frontend/.env.local`:
+
+```dotenv
+NEXT_PUBLIC_BACKEND_URL=http://127.0.0.1:8000
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
+
+Mở http://localhost:3000. Khu quản trị: http://localhost:3000/admin
+
+---
+
+## Bản đồ đường dẫn
+
+Đường dẫn công khai giữ **nguyên như bản Blade cũ**, nên không mất thứ hạng tìm kiếm.
+
+| Trang | Frontend | API tương ứng |
+|---|---|---|
+| Trang chủ | `/` | `GET /api/home` |
+| Tin tức | `/tin-tuc` | `GET /api/posts` |
+| Chi tiết bài | `/tin-tuc/{slug}` | `GET /api/posts/{slug}` |
+| Chuyên mục | `/chuyen-muc/{slug}` | `GET /api/categories/{slug}` |
+| Văn bản | `/van-ban` | `GET /api/documents` |
+| Chi tiết văn bản | `/van-ban/{id}` | `GET /api/documents/{id}` |
+| Dịch vụ công | `/dich-vu-cong` | `GET /api/services` |
+| Đơn vị | `/don-vi` | `GET /api/departments` |
+| Giới thiệu | `/gioi-thieu` | `GET /api/about` |
+| Liên hệ | `/lien-he` | `GET /api/hotlines`, `POST /api/contact` |
+| Tìm kiếm | `/tim-kiem?q=` | `GET /api/search` |
+| Tố giác | `/to-giac` | `POST /api/crime-reports` (multipart, kèm tệp) |
+| Đã tiếp nhận | `/to-giac/da-tiep-nhan?case=` | `GET /api/crime-reports/{case_no}` |
+| Sitemap | `/sitemap.xml` | `GET /api/seo/sitemap` |
+| RSS | `/feed` | `GET /api/seo/feed` |
+| robots | `/robots.txt` | — |
+
+Khu quản trị (đều `noindex`):
+
+| Trang | Đường dẫn |
+|---|---|
+| Đăng nhập | `/admin/dang-nhap` |
+| Tổng quan | `/admin` |
+| Bài viết | `/admin/bai-viet` |
+| Chuyên mục | `/admin/chuyen-muc` |
+| Banner | `/admin/banner` |
+| Lãnh đạo | `/admin/lanh-dao` |
+| Đơn vị | `/admin/don-vi` |
+| Dịch vụ công | `/admin/dich-vu-cong` |
+| Đường dây nóng | `/admin/duong-day-nong` |
+| Văn bản | `/admin/van-ban` |
+| Tố giác | `/admin/to-giac` |
+| Phản ánh, kiến nghị | `/admin/lien-he` |
+| Đăng ký nhận tin | `/admin/dang-ky-nhan-tin` |
+| Cấu hình | `/admin/cau-hinh` |
+
+---
+
+## Những điểm cần biết khi sửa code
+
+**Ảnh tải lên vẫn do Laravel phục vụ.** DB lưu đường dẫn tương đối
+(`/images/posts/abc.jpg`); `App\Support\Media::url()` ghép với `APP_URL`
+thành URL tuyệt đối trước khi trả về API. Đổi `APP_URL` là ảnh đổi theo.
+
+**Upload tách khỏi CRUD.** Frontend gọi `POST /api/admin/uploads` (ảnh) hoặc
+`POST /api/admin/uploads/document` (PDF/DOC/XLS) để lấy đường dẫn, rồi mới gửi
+form CRUD dưới dạng JSON thuần.
+
+**Tệp đính kèm tố giác nằm ngoài thư mục public.** Đây là chứng cứ nên lưu ở
+`storage/app/private/crime-reports/{mã hồ sơ}/`, không đoán được URL, chỉ tải
+qua `GET /api/admin/crime-reports/{id}/attachments/{index}` sau khi xác thực.
+API tham chiếu bằng chỉ số trong mảng chứ không nhận đường dẫn từ client.
+
+**Phản ánh, kiến nghị được lưu vào bảng `contact_messages`** và gửi thư báo về
+hộp thư cơ quan. Gửi thư hỏng chỉ ghi log — phản ánh đã lưu nên không mất.
+
+**Đếm lượt truy cập** dựa trên `GET /api/bootstrap` — mỗi lần render một trang
+công khai gọi đúng một lần, nên tương ứng 1 lượt xem trang.
+
+**Lượt xem bài viết / lượt tải văn bản** được cộng từ trình duyệt qua tham số
+`?track=1`, vì trang chi tiết được cache ISR (một lần render phục vụ nhiều người).
+
+**CSS được tách theo khu vực** để hai hệ thống giao diện không ghi đè nhau:
+
+- `Frontend/src/styles/globals.css` → Bootstrap + `site.css` (chỉ nhánh công khai)
+- `Frontend/src/styles/admin-globals.css` → `admin.css` (chỉ nhánh `/admin`)
+
+`site.css` và `admin.css` được trích **nguyên văn** từ các khối `<style>` trong
+Blade cũ, nên giao diện giữ đúng như trước.
+
+**Thêm một module quản trị mới**: khai báo trong
+`Frontend/src/config/adminResources.jsx` rồi tạo 3 file mỏng
+(`page.jsx`, `moi/page.jsx`, `[id]/page.jsx`) dùng `ResourceList` / `ResourceForm`.
+Phía Laravel, kế thừa `Api\Admin\AdminCrudController` và khai báo `$model`,
+`$resource`, `rules()`.
+
+---
+
+## Kiểm thử nhanh
+
+```bash
+# Backend
+curl http://127.0.0.1:8000/api/bootstrap
+php artisan route:list --path=api
+
+# Frontend
+cd Frontend && npm run build
+```
+
+Tài khoản quản trị mặc định (seeder): `admin@bocongan.gov.vn` / `admin123`.
+**Phải đổi mật khẩu trước khi lên production.**
+
+Xem [DEPLOY.md](DEPLOY.md) để triển khai.
